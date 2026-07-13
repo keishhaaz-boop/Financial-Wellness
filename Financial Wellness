@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Financial Wellness Corner | Bank Mandiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#001F3E;
+    --navy-800:#003D79;
+    --navy-700:#0A4C8C;
+    --blue-light:#EAF3FB;
+    --blue-tint:#D7E9FA;
+    --gold:#C9A24A;
+    --gold-soft:#E9D9AE;
+    --white:#FFFFFF;
+    --ink:#0E1E2E;
+    --muted:#5B7089;
+    --green:#1C9A6C;
+    --yellow:#C98A1B;
+    --red:#D0453B;
+    --radius-lg:26px;
+    --radius-md:18px;
+    --radius-sm:12px;
+    --shadow-card: 0 12px 30px -10px rgba(0,29,62,0.18);
+    --shadow-soft: 0 6px 18px -8px rgba(0,29,62,0.12);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--blue-light);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Plus Jakarta Sans', sans-serif;}
+
+  ::selection{ background:var(--gold-soft); }
+
+  button{font-family:inherit; cursor:pointer; border:none;}
+  input, select{font-family:inherit;}
+
+  .app-shell{
+    max-width:480px;
+    margin:0 auto;
+    min-height:100vh;
+    background:var(--blue-light);
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    box-shadow: 0 0 60px rgba(0,20,50,0.10);
+  }
+
+  /* ===== Header ===== */
+  .app-header{
+    background: linear-gradient(160deg, var(--navy-900) 0%, var(--navy-800) 55%, var(--navy-700) 100%);
+    color:var(--white);
+    padding:22px 22px 30px;
+    position:relative;
+    overflow:hidden;
+    border-radius:0 0 28px 28px;
+    flex-shrink:0;
+  }
+  .app-header .wave-line{
+    position:absolute;
+    top:0; left:0; width:100%; height:100%;
+    opacity:0.5;
+    pointer-events:none;
+  }
+  .brand-row{
+    display:flex; align-items:center; justify-content:space-between;
+    position:relative; z-index:2;
+  }
+  .brand-mark{
+    display:flex; align-items:center; gap:9px;
+  }
+  .brand-mark .logo-chip{
+    width:34px; height:34px; border-radius:9px;
+    background:linear-gradient(135deg, var(--gold) 0%, #A8802E 100%);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:15px; color:var(--navy-900);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    flex-shrink:0;
+  }
+  .brand-mark .brand-text{
+    font-size:12.5px; letter-spacing:0.4px; color:rgba(255,255,255,0.75);
+    line-height:1.3;
+  }
+  .brand-mark .brand-text b{ color:var(--white); font-weight:700; display:block; font-size:13.5px;}
+  .privacy-pill{
+    font-size:10.5px; font-weight:600; color:var(--navy-900);
+    background:var(--gold-soft);
+    padding:5px 10px; border-radius:20px;
+    display:flex; align-items:center; gap:5px;
+    letter-spacing:0.2px;
+  }
+
+  .hero-copy{ margin-top:26px; position:relative; z-index:2; }
+  .hero-copy h1{
+    font-size:26px; font-weight:800; line-height:1.25;
+    letter-spacing:-0.3px;
+  }
+  .hero-copy p{
+    margin-top:9px; font-size:14px; color:rgba(255,255,255,0.78);
+    line-height:1.55; max-width:320px;
+  }
+
+  /* ===== Main scroll area ===== */
+  .view{
+    display:none;
+    flex:1;
+    padding-bottom:100px;
+    animation: fadeSlideIn 0.4s ease;
+  }
+  .view.active{ display:block; }
+  @keyframes fadeSlideIn{
+    from{ opacity:0; transform:translateY(10px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .section-pad{ padding:20px 20px 4px; }
+
+  /* ===== Feature Cards on Home ===== */
+  .feature-card{
+    background:var(--white);
+    border-radius:var(--radius-lg);
+    padding:22px;
+    margin-bottom:16px;
+    box-shadow:var(--shadow-card);
+    position:relative;
+    overflow:hidden;
+    border:1px solid rgba(0,61,121,0.05);
+  }
+  .feature-card .icon-badge{
+    width:48px; height:48px; border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:14px;
+  }
+  .feature-card.card-a .icon-badge{ background:linear-gradient(135deg, var(--navy-800), var(--navy-700)); }
+  .feature-card.card-b .icon-badge{ background:linear-gradient(135deg, var(--gold), #A8802E); }
+
+  .feature-card h3{ font-size:17.5px; font-weight:700; color:var(--navy-900); margin-bottom:6px;}
+  .feature-card p{ font-size:13.5px; color:var(--muted); line-height:1.5; margin-bottom:16px; }
+
+  .btn-primary{
+    width:100%;
+    background:var(--navy-800);
+    color:var(--white);
+    padding:13px 18px;
+    border-radius:14px;
+    font-size:14.5px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+    box-shadow: 0 8px 18px -6px rgba(0,61,121,0.45);
+  }
+  .btn-primary:active{ transform:scale(0.97); }
+  .btn-primary.gold{
+    background:linear-gradient(135deg, var(--gold), #A8802E);
+    box-shadow: 0 8px 18px -6px rgba(201,162,74,0.5);
+    color:var(--navy-900);
+  }
+  .btn-secondary{
+    width:100%;
+    background:var(--blue-tint);
+    color:var(--navy-800);
+    padding:13px 18px;
+    border-radius:14px;
+    font-size:14.5px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .btn-whatsapp{
+    width:100%;
+    background:#1FAF5C;
+    color:var(--white);
+    padding:14px 18px;
+    border-radius:14px;
+    font-size:14.5px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    box-shadow: 0 8px 18px -6px rgba(31,175,92,0.45);
+  }
+  .btn-whatsapp:active{ transform:scale(0.97); }
+
+  .trust-strip{
+    display:flex; align-items:center; gap:8px;
+    font-size:11.5px; color:var(--muted);
+    padding:14px 22px 6px;
+  }
+  .trust-strip svg{ flex-shrink:0; }
+
+  /* ===== Section headers ===== */
+  .section-title{
+    padding:24px 20px 6px;
+  }
+  .section-title .eyebrow{
+    font-size:11px; font-weight:700; letter-spacing:1.4px;
+    color:var(--gold); text-transform:uppercase;
+  }
+  .section-title h2{
+    font-size:21px; font-weight:800; color:var(--navy-900);
+    margin-top:5px;
+  }
+  .section-title p{
+    font-size:13.5px; color:var(--muted); margin-top:6px; line-height:1.5;
+  }
+
+  /* ===== Form ===== */
+  .form-card{
+    background:var(--white);
+    margin:16px 20px 0;
+    border-radius:var(--radius-lg);
+    padding:22px 20px;
+    box-shadow:var(--shadow-soft);
+  }
+  .field{ margin-bottom:18px; }
+  .field:last-child{ margin-bottom:0; }
+  .field label{
+    display:block; font-size:12.5px; font-weight:700; color:var(--navy-900);
+    margin-bottom:8px; letter-spacing:0.1px;
+  }
+  .field .hint{ font-size:11.5px; color:var(--muted); font-weight:400; margin-left:4px; }
+  .input-wrap{
+    position:relative;
+    display:flex; align-items:center;
+    background:var(--blue-light);
+    border-radius:12px;
+    border:1.5px solid transparent;
+    transition:border-color 0.15s ease, background 0.15s ease;
+  }
+  .input-wrap:focus-within{
+    border-color:var(--navy-800);
+    background:var(--white);
+  }
+  .input-wrap .prefix{
+    padding:0 4px 0 14px; font-size:13.5px; color:var(--muted); font-weight:600;
+  }
+  .input-wrap input, .input-wrap select{
+    width:100%; border:none; background:transparent; outline:none;
+    padding:13px 14px 13px 6px; font-size:14.5px; color:var(--ink); font-weight:600;
+    appearance:none; -webkit-appearance:none;
+  }
+  .input-wrap select{ padding-right:34px; }
+  .select-arrow{
+    position:absolute; right:14px; top:50%; transform:translateY(-50%);
+    pointer-events:none; color:var(--navy-800);
+  }
+  .field .suffix-label{
+    padding:0 14px; font-size:12.5px; color:var(--muted); font-weight:600; white-space:nowrap;
+  }
+  .field .field-note{
+    font-size:11px; color:var(--muted); margin-top:6px; margin-left:2px;
+  }
+
+  .form-submit{ margin:22px 20px 4px; }
+
+  /* ===== Result: Circular Score ===== */
+  .result-wrap{
+    padding:8px 20px 4px;
+  }
+  .score-card{
+    background:linear-gradient(160deg, var(--navy-900), var(--navy-800));
+    border-radius:var(--radius-lg);
+    padding:30px 20px 26px;
+    text-align:center;
+    color:var(--white);
+    position:relative;
+    overflow:hidden;
+    box-shadow:var(--shadow-card);
+  }
+  .score-card .label-top{
+    font-size:12px; letter-spacing:1.2px; text-transform:uppercase;
+    color:rgba(255,255,255,0.65); font-weight:700; position:relative; z-index:2;
+  }
+  .gauge-wrap{ position:relative; width:190px; height:190px; margin:18px auto 6px; z-index:2;}
+  .gauge-wrap svg{ transform:rotate(-90deg); width:100%; height:100%; }
+  .gauge-bg{ fill:none; stroke:rgba(255,255,255,0.12); stroke-width:14; }
+  .gauge-fg{ fill:none; stroke:var(--gold); stroke-width:14; stroke-linecap:round;
+    transition: stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1), stroke 0.4s ease; }
+  .gauge-center{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .gauge-center .score-num{ font-size:44px; font-weight:800; font-family:'Plus Jakarta Sans', sans-serif; line-height:1;}
+  .gauge-center .score-of{ font-size:12px; color:rgba(255,255,255,0.6); margin-top:2px; font-weight:600;}
+  .score-tag{
+    display:inline-block; margin-top:6px; padding:6px 16px; border-radius:20px;
+    font-size:13px; font-weight:800; letter-spacing:0.3px; position:relative; z-index:2;
+  }
+  .score-tag.excellent{ background:rgba(28,154,108,0.18); color:#5FE3B0; }
+  .score-tag.good{ background:rgba(201,138,27,0.2); color:#F2C464; }
+  .score-tag.poor{ background:rgba(208,69,59,0.2); color:#F29B94; }
+
+  /* Insights */
+  .insight-list{ margin:18px 20px 0; }
+  .insight-item{
+    display:flex; gap:12px; align-items:flex-start;
+    background:var(--white); border-radius:16px;
+    padding:14px 15px; margin-bottom:10px;
+    box-shadow:var(--shadow-soft);
+  }
+  .insight-item .dot{
+    width:30px; height:30px; border-radius:9px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .insight-item .dot.good{ background:rgba(28,154,108,0.12); }
+  .insight-item .dot.warn{ background:rgba(201,138,27,0.14); }
+  .insight-item .dot.info{ background:var(--blue-tint); }
+  .insight-item p{ font-size:13.5px; color:var(--ink); line-height:1.5; font-weight:500; }
+
+  .breakdown-card{
+    margin:16px 20px 0; background:var(--white); border-radius:18px;
+    padding:18px 18px 6px; box-shadow:var(--shadow-soft);
+  }
+  .breakdown-card h4{ font-size:13px; font-weight:700; color:var(--navy-900); margin-bottom:14px; }
+  .bd-row{ margin-bottom:14px; }
+  .bd-row .bd-top{ display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:6px; }
+  .bd-row .bd-top span:first-child{ color:var(--muted); font-weight:600; }
+  .bd-row .bd-top span:last-child{ color:var(--navy-900); font-weight:700; }
+  .bd-track{ height:7px; background:var(--blue-light); border-radius:8px; overflow:hidden; }
+  .bd-fill{ height:100%; border-radius:8px; background:linear-gradient(90deg, var(--navy-700), var(--gold)); width:0%; transition:width 1s ease; }
+
+  .cta-block{
+    margin:20px 20px 0; background:var(--white); border-radius:var(--radius-lg);
+    padding:22px 20px; text-align:center; box-shadow:var(--shadow-soft);
+  }
+  .cta-block p.cta-text{ font-size:14.5px; color:var(--navy-900); font-weight:700; margin-bottom:16px; line-height:1.5; }
+  .cta-block .fine-print{ font-size:11.5px; color:var(--muted); margin-top:12px; line-height:1.5; }
+
+  .reset-link{
+    display:block; text-align:center; margin:18px 20px 0; font-size:13px; color:var(--navy-700); font-weight:700; text-decoration:underline;
+    background:none;
+  }
+
+  /* Simulation results */
+  .sim-result-grid{ margin:16px 20px 0; display:flex; flex-direction:column; gap:12px; }
+  .sim-stat{
+    background:var(--white); border-radius:18px; padding:18px; box-shadow:var(--shadow-soft);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .sim-stat.primary{
+    background:linear-gradient(135deg, var(--navy-900), var(--navy-800));
+    color:var(--white);
+  }
+  .sim-stat .st-label{ font-size:12.5px; font-weight:600; color:var(--muted); }
+  .sim-stat.primary .st-label{ color:rgba(255,255,255,0.7); }
+  .sim-stat .st-value{ font-size:19px; font-weight:800; color:var(--navy-900); font-family:'Plus Jakarta Sans', sans-serif; margin-top:3px;}
+  .sim-stat.primary .st-value{ color:var(--white); font-size:24px; }
+  .sim-stat .st-icon{ width:38px; height:38px; border-radius:11px; background:var(--blue-light); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .sim-stat.primary .st-icon{ background:rgba(255,255,255,0.12); }
+
+  .disclaimer-box{
+    margin:16px 20px 0; background:var(--blue-tint); border-radius:14px; padding:14px 16px;
+    font-size:12px; color:var(--navy-800); line-height:1.6; display:flex; gap:10px;
+  }
+  .disclaimer-box svg{ flex-shrink:0; margin-top:1px; }
+
+  /* ===== Bottom Nav ===== */
+  .bottom-nav{
+    position:fixed; bottom:0; left:50%; transform:translateX(-50%);
+    width:100%; max-width:480px;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-top:1px solid rgba(0,61,121,0.08);
+    display:flex; justify-content:space-around; align-items:center;
+    padding:10px 8px calc(10px + env(safe-area-inset-bottom));
+    z-index:50;
+  }
+  .nav-item{
+    display:flex; flex-direction:column; align-items:center; gap:4px;
+    background:none; color:var(--muted); font-size:10.5px; font-weight:700;
+    padding:6px 18px; border-radius:14px; transition:all 0.2s ease;
+    letter-spacing:0.2px;
+  }
+  .nav-item.active{ color:var(--navy-800); background:var(--blue-light); }
+  .nav-item svg{ transition:transform 0.2s ease; }
+  .nav-item.active svg{ transform:translateY(-1px); }
+
+  /* Loading pulse for gauge */
+  @keyframes pulseGlow{
+    0%,100%{ filter:drop-shadow(0 0 0px var(--gold)); }
+    50%{ filter:drop-shadow(0 0 6px var(--gold)); }
+  }
+  .gauge-fg.animate-glow{ animation: pulseGlow 2.4s ease-in-out infinite; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+  }
+
+  ::-webkit-scrollbar{ width:0; height:0; }
+</style>
+</head>
+<body>
+
+<div class="app-shell" id="appShell">
+
+  <!-- ================= HEADER ================= -->
+  <header class="app-header">
+    <svg class="wave-line" viewBox="0 0 400 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-10 120 C 80 60, 160 160, 260 90 S 420 40, 460 100" stroke="#C9A24A" stroke-width="1.4" fill="none" opacity="0.5"/>
+      <path d="M-10 150 C 90 100, 170 190, 270 120 S 430 70, 470 130" stroke="#FFFFFF" stroke-width="1" fill="none" opacity="0.25"/>
+      <circle cx="345" cy="35" r="70" fill="#C9A24A" opacity="0.08"/>
+    </svg>
+    <div class="brand-row">
+      <div class="brand-mark">
+        <div class="logo-chip">M</div>
+        <div class="brand-text"><b>Financial Wellness</b>Bank Mandiri &middot; Ruang Karyawan</div>
+      </div>
+      <div class="privacy-pill">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5v6c0 5.5 3.4 9.7 8 11 4.6-1.3 8-5.5 8-11V5l-8-3z" stroke="#001F3E" stroke-width="2.2" stroke-linejoin="round"/></svg>
+        Privat
+      </div>
+    </div>
+    <div class="hero-copy" id="headerCopy">
+      <h1>Financial Wellness Corner</h1>
+      <p>Kenali kondisi keuangan Anda secara mudah dan privat hanya dalam beberapa menit.</p>
+    </div>
+  </header>
+
+  <!-- ================= HOME VIEW ================= -->
+  <main class="view active" id="view-home">
+    <div class="section-pad" style="padding-top:22px;">
+
+      <div class="feature-card card-a">
+        <div class="icon-badge">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#FFFFFF" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Skor Kesehatan Finansial</h3>
+        <p>Pahami kondisi kesehatan keuangan Anda melalui penilaian sederhana.</p>
+        <button class="btn-primary" onclick="goTo('assessment')">
+          Mulai Penilaian
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="feature-card card-b">
+        <div class="icon-badge">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 19V5a1 1 0 011-1h4a1 1 0 011 1v14M10 19v-8a1 1 0 011-1h4a1 1 0 011 1v8M16 19v-4a1 1 0 011-1h2a1 1 0 011 1v4" stroke="#001F3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Simulasi Pembiayaan</h3>
+        <p>Estimasikan cicilan bulanan Anda berdasarkan kebutuhan pembiayaan.</p>
+        <button class="btn-primary gold" onclick="goTo('simulation')">
+          Mulai Simulasi
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#001F3E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+    </div>
+    <div class="trust-strip">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5v6c0 5.5 3.4 9.7 8 11 4.6-1.3 8-5.5 8-11V5l-8-3z" stroke="#5B7089" stroke-width="2" stroke-linejoin="round"/></svg>
+      Data Anda tersimpan di perangkat ini dan tidak akan dibagikan tanpa persetujuan Anda.
+    </div>
+  </main>
+
+  <!-- ================= ASSESSMENT VIEW ================= -->
+  <main class="view" id="view-assessment">
+
+    <!-- FORM STATE -->
+    <div id="assessmentForm">
+      <div class="section-title">
+        <div class="eyebrow">Fitur 01</div>
+        <h2>Skor Kesehatan Finansial</h2>
+        <p>Jawab beberapa pertanyaan mengenai kondisi keuangan Anda. Prosesnya hanya membutuhkan waktu sekitar dua menit.</p>
+      </div>
+
+      <div class="form-card">
+        <div class="field">
+          <label>Penghasilan Bulanan</label>
+          <div class="input-wrap">
+            <span class="prefix">Rp</span>
+            <input type="number" id="income" placeholder="contoh: 12000000" inputmode="numeric" min="0">
+          </div>
+          <div class="field-note">Masukkan angka tanpa titik atau koma.</div>
+        </div>
+
+        <div class="field">
+          <label>Pengeluaran Bulanan</label>
+          <div class="input-wrap">
+            <span class="prefix">Rp</span>
+            <input type="number" id="expenses" placeholder="contoh: 4000000" inputmode="numeric" min="0">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Total Cicilan Saat Ini</label>
+          <div class="input-wrap">
+            <span class="prefix">Rp</span>
+            <input type="number" id="installments" placeholder="contoh: 2000000" inputmode="numeric" min="0">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Tabungan per Bulan</label>
+          <div class="input-wrap">
+            <span class="prefix">Rp</span>
+            <input type="number" id="savings" placeholder="contoh: 1500000" inputmode="numeric" min="0">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Status Pekerjaan</label>
+          <div class="input-wrap">
+            <select id="employmentStatus">
+              <option value="government">Pegawai Negeri Sipil (PNS)</option>
+              <option value="bumn">Pegawai BUMN</option>
+              <option value="military">TNI / POLRI</option>
+              <option value="private">Pegawai Swasta</option>
+            </select>
+            <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#003D79" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Masa Kerja</label>
+          <div class="input-wrap">
+            <select id="yearsEmployed">
+              <option value="lt2">Kurang dari 2 Tahun</option>
+              <option value="2to5">2–5 Tahun</option>
+              <option value="gt5">Lebih dari 5 Tahun</option>
+            </select>
+            <svg class="select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#003D79" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-submit">
+        <button class="btn-primary" onclick="calculateScore()">
+          Hitung Skor
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- RESULT STATE -->
+    <div id="assessmentResult" style="display:none;">
+      <div class="section-title" style="padding-top:20px;">
+        <div class="eyebrow">Hasil Anda</div>
+        <h2>Skor Kesehatan Finansial</h2>
+      </div>
+
+      <div class="result-wrap">
+        <div class="score-card">
+          <div class="label-top">Skor Keseluruhan</div>
+          <div class="gauge-wrap">
+            <svg viewBox="0 0 190 190">
+              <circle class="gauge-bg" cx="95" cy="95" r="80"/>
+              <circle class="gauge-fg" id="gaugeFg" cx="95" cy="95" r="80" stroke-dasharray="502.4" stroke-dashoffset="502.4"/>
+            </svg>
+            <div class="gauge-center">
+              <div class="score-num" id="scoreNum">0</div>
+              <div class="score-of">dari 100</div>
+            </div>
+          </div>
+          <div class="score-tag" id="scoreTag">Menghitung...</div>
+        </div>
+      </div>
+
+      <div class="breakdown-card">
+        <h4>Rincian Skor</h4>
+        <div class="bd-row">
+          <div class="bd-top"><span>Arus Kas</span><span id="bdCashFlow">0 / 30</span></div>
+          <div class="bd-track"><div class="bd-fill" id="bdCashFlowFill"></div></div>
+        </div>
+        <div class="bd-row">
+          <div class="bd-top"><span>Beban Cicilan</span><span id="bdDebt">0 / 30</span></div>
+          <div class="bd-track"><div class="bd-fill" id="bdDebtFill"></div></div>
+        </div>
+        <div class="bd-row">
+          <div class="bd-top"><span>Kebiasaan Menabung</span><span id="bdSavings">0 / 20</span></div>
+          <div class="bd-track"><div class="bd-fill" id="bdSavingsFill"></div></div>
+        </div>
+        <div class="bd-row">
+          <div class="bd-top"><span>Stabilitas Pekerjaan</span><span id="bdEmployment">0 / 20</span></div>
+          <div class="bd-track"><div class="bd-fill" id="bdEmploymentFill"></div></div>
+        </div>
+      </div>
+
+      <div class="insight-list" id="insightList"></div>
+
+      <div class="cta-block">
+        <p class="cta-text">Ingin mendiskusikan solusi keuangan yang sesuai dengan kondisi Anda? Financial Advisor Bank Mandiri siap membantu Anda.</p>
+        <button class="btn-whatsapp" onclick="talkToAdvisor('assessment')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 11-3.6-6.7L20 4l-1.2 3.9A7.96 7.96 0 0120 12z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10.5c.3 1.8 2.2 3.7 4 4 .8.1 1.6-.2 2-1l-1.3-1.5-1.2.4c-.6-.3-1.4-1.1-1.7-1.7l.4-1.2L9.7 8.2c-.8.4-1 1.2-.7 2.3z" fill="#fff"/></svg>
+          Konsultasi dengan Financial Advisor
+        </button>
+        <p class="fine-print">Hasil penilaian Anda bersifat privat. Tidak ada data yang terkirim sampai Anda memulai percakapan.</p>
+      </div>
+
+      <button class="reset-link" onclick="resetAssessment()">Ulangi Penilaian</button>
+    </div>
+
+  </main>
+
+  <!-- ================= SIMULATION VIEW ================= -->
+  <main class="view" id="view-simulation">
+
+    <div id="simulationForm">
+      <div class="section-title">
+        <div class="eyebrow">Fitur 02</div>
+        <h2>Simulasi Pembiayaan</h2>
+        <p>Estimasikan cicilan bulanan Anda sebelum berkonsultasi dengan Financial Advisor.</p>
+      </div>
+
+      <div class="form-card">
+        <div class="field">
+          <label>Jumlah Pembiayaan</label>
+          <div class="input-wrap">
+            <span class="prefix">Rp</span>
+            <input type="number" id="simAmount" placeholder="contoh: 150000000" inputmode="numeric" min="0">
+          </div>
+          <div class="field-note">Masukkan angka tanpa titik atau koma.</div>
+        </div>
+
+        <div class="field">
+          <label>Jangka Waktu Pembiayaan</label>
+          <div class="input-wrap">
+            <input type="number" id="simTenure" placeholder="contoh: 36" inputmode="numeric" min="1">
+            <span class="suffix-label">bulan</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Suku Bunga <span class="hint">(efektif per tahun)</span></label>
+          <div class="input-wrap">
+            <input type="text" id="simRate" placeholder="contoh: 8,25" inputmode="decimal" value="8,25">
+            <span class="suffix-label">% / tahun</span>
+          </div>
+          <div class="field-note">Gunakan koma sebagai pemisah desimal, misalnya 8,25.</div>
+        </div>
+      </div>
+
+      <div class="form-submit">
+        <button class="btn-primary gold" onclick="calculateSimulation()">
+          Hitung Simulasi
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#001F3E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="simulationResult" style="display:none;">
+      <div class="section-title" style="padding-top:20px;">
+        <div class="eyebrow">Estimasi Anda</div>
+        <h2>Hasil Simulasi</h2>
+      </div>
+
+      <div class="sim-result-grid">
+        <div class="sim-stat primary">
+          <div>
+            <div class="st-label">Estimasi Cicilan per Bulan</div>
+            <div class="st-value" id="simMonthly">Rp0</div>
+          </div>
+          <div class="st-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#fff" stroke-width="2"/><path d="M3 10h18" stroke="#fff" stroke-width="2"/></svg>
+          </div>
+        </div>
+        <div class="sim-stat">
+          <div>
+            <div class="st-label">Estimasi Total Bunga</div>
+            <div class="st-value" id="simInterest">Rp0</div>
+          </div>
+          <div class="st-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 19V5a1 1 0 011-1h4a1 1 0 011 1v14M10 19v-8a1 1 0 011-1h4a1 1 0 011 1v8M16 19v-4a1 1 0 011-1h2a1 1 0 011 1v4" stroke="#003D79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="sim-stat">
+          <div>
+            <div class="st-label">Estimasi Total Pembayaran</div>
+            <div class="st-value" id="simTotal">Rp0</div>
+          </div>
+          <div class="st-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#003D79" stroke-width="2"/><path d="M9 12l2 2 4-4" stroke="#003D79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 9v4m0 4h.01M10.3 3.9L2.6 17a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z" stroke="#003D79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Simulasi ini menggunakan suku bunga indikatif sebesar 8,25% efektif per tahun. Hasil simulasi hanya bersifat estimasi dan bukan merupakan persetujuan kredit. Suku bunga dan ketentuan akhir mengikuti kebijakan Bank Mandiri yang berlaku.</span>
+      </div>
+
+      <div class="cta-block">
+        <p class="cta-text">Ingin mendapatkan solusi keuangan yang lebih sesuai dengan kebutuhan Anda? Financial Advisor Bank Mandiri siap membantu Anda.</p>
+        <button class="btn-whatsapp" onclick="talkToAdvisor('simulation')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 11-3.6-6.7L20 4l-1.2 3.9A7.96 7.96 0 0120 12z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10.5c.3 1.8 2.2 3.7 4 4 .8.1 1.6-.2 2-1l-1.3-1.5-1.2.4c-.6-.3-1.4-1.1-1.7-1.7l.4-1.2L9.7 8.2c-.8.4-1 1.2-.7 2.3z" fill="#fff"/></svg>
+          Konsultasi dengan Financial Advisor
+        </button>
+      </div>
+
+      <button class="reset-link" onclick="resetSimulation()">Buat Simulasi Baru</button>
+    </div>
+
+  </main>
+
+  <!-- ================= BOTTOM NAV ================= -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-home" onclick="goTo('home')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 11.5L12 4l8 7.5V20a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1v-8.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      Beranda
+    </button>
+    <button class="nav-item" id="nav-assessment" onclick="goTo('assessment')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Penilaian
+    </button>
+    <button class="nav-item" id="nav-simulation" onclick="goTo('simulation')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 19V5a1 1 0 011-1h4a1 1 0 011 1v14M10 19v-8a1 1 0 011-1h4a1 1 0 011 1v8M16 19v-4a1 1 0 011-1h2a1 1 0 011 1v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Simulasi
+    </button>
+  </nav>
+
+</div>
+
+<script>
+  const WA_NUMBER = "62812XXXXXXXX";
+
+  const headerCopyByView = {
+    home: { title:"Financial Wellness Corner", sub:"Kenali kondisi keuangan Anda secara mudah dan privat hanya dalam beberapa menit." },
+    assessment: { title:"Skor Kesehatan Finansial", sub:"Penilaian yang privat dan bebas dari penghakiman atas kondisi keuangan Anda." },
+    simulation: { title:"Simulasi Pembiayaan", sub:"Estimasikan cicilan bulanan Anda hanya dalam hitungan detik." }
+  };
+
+  function goTo(viewName){
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + viewName).classList.add('active');
+
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('nav-' + viewName).classList.add('active');
+
+    const copy = headerCopyByView[viewName];
+    document.getElementById('headerCopy').innerHTML = `<h1>${copy.title}</h1><p>${copy.sub}</p>`;
+
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function formatRupiah(num){
+    num = Math.round(num);
+    return "Rp" + num.toLocaleString('id-ID');
+  }
+
+  function formatPercentID(num){
+    return num.toLocaleString('id-ID', {minimumFractionDigits:2, maximumFractionDigits:2}) + "%";
+  }
+
+  function parseNum(id){
+    const v = parseFloat(document.getElementById(id).value);
+    return isNaN(v) ? 0 : v;
+  }
+
+  function parseDecimalID(id){
+    const raw = document.getElementById(id).value;
+    if(!raw) return 0;
+    const normalized = raw.replace(/\./g, '').replace(',', '.');
+    const v = parseFloat(normalized);
+    return isNaN(v) ? 0 : v;
+  }
+
+  // ===================== ASSESSMENT LOGIC =====================
+  function calculateScore(){
+    const income = parseNum('income');
+    const expenses = parseNum('expenses');
+    const installments = parseNum('installments');
+    const savings = parseNum('savings');
+    const employmentStatus = document.getElementById('employmentStatus').value;
+    const yearsCategory = document.getElementById('yearsEmployed').value;
+
+    if(income <= 0){
+      alert("Mohon isi penghasilan bulanan Anda terlebih dahulu.");
+      return;
+    }
+
+    // ---- Skor Arus Kas ----
+    const remainingIncome = income - expenses - installments;
+    const remainingRatio = (remainingIncome / income) * 100;
+    let cashFlowScore = 0;
+    if(remainingRatio >= 40) cashFlowScore = 30;
+    else if(remainingRatio >= 30) cashFlowScore = 25;
+    else if(remainingRatio >= 20) cashFlowScore = 20;
+    else if(remainingRatio >= 10) cashFlowScore = 10;
+    else cashFlowScore = 0;
+
+    // ---- Beban Cicilan (DBR) ----
+    const dbr = (installments / income) * 100;
+    let debtScore = 0;
+    if(dbr <= 30) debtScore = 30;
+    else if(dbr <= 40) debtScore = 20;
+    else if(dbr <= 50) debtScore = 10;
+    else debtScore = 0;
+
+    // ---- Kebiasaan Menabung ----
+    const savingsRatio = (savings / income) * 100;
+    let savingsScore = 0;
+    if(savingsRatio >= 20) savingsScore = 20;
+    else if(savingsRatio >= 10) savingsScore = 15;
+    else if(savingsRatio >= 5) savingsScore = 10;
+    else savingsScore = 0;
+
+    // ---- Stabilitas Pekerjaan ----
+    let baseEmployment = 15;
+    if(employmentStatus === 'government') baseEmployment = 20;
+    else if(employmentStatus === 'bumn') baseEmployment = 18;
+    else if(employmentStatus === 'military') baseEmployment = 18;
+    else if(employmentStatus === 'private') baseEmployment = 15;
+
+    let yearsBonus = 0;
+    if(yearsCategory === 'gt5') yearsBonus = 5;
+    else if(yearsCategory === '2to5') yearsBonus = 3;
+    else yearsBonus = 0;
+
+    let employmentScore = Math.min(baseEmployment + yearsBonus, 20);
+
+    const totalScore = Math.round(cashFlowScore + debtScore + savingsScore + employmentScore);
+
+    renderScoreResult({
+      totalScore, cashFlowScore, debtScore, savingsScore, employmentScore,
+      remainingRatio, dbr, savingsRatio
+    });
+  }
+
+  function renderScoreResult(data){
+    document.getElementById('assessmentForm').style.display = 'none';
+    document.getElementById('assessmentResult').style.display = 'block';
+
+    let tagClass = 'poor', tagText = 'Perlu Ditingkatkan', gaugeColor = '#D0453B';
+    if(data.totalScore >= 80){ tagClass='excellent'; tagText='Sangat Baik'; gaugeColor='#1C9A6C'; }
+    else if(data.totalScore >= 60){ tagClass='good'; tagText='Baik'; gaugeColor='#C98A1B'; }
+
+    const tagEl = document.getElementById('scoreTag');
+    tagEl.className = 'score-tag ' + tagClass;
+    tagEl.textContent = tagText;
+
+    const numEl = document.getElementById('scoreNum');
+    let current = 0;
+    const target = data.totalScore;
+    const duration = 900;
+    const stepTime = 16;
+    const steps = duration / stepTime;
+    const increment = target / steps;
+    const counter = setInterval(() => {
+      current += increment;
+      if(current >= target){ current = target; clearInterval(counter); }
+      numEl.textContent = Math.round(current);
+    }, stepTime);
+
+    const circumference = 502.4;
+    const offset = circumference - (target/100)*circumference;
+    const gaugeFg = document.getElementById('gaugeFg');
+    gaugeFg.style.stroke = gaugeColor;
+    setTimeout(() => { gaugeFg.style.strokeDashoffset = offset; }, 80);
+
+    setBreakdown('bdCashFlow', 'bdCashFlowFill', data.cashFlowScore, 30);
+    setBreakdown('bdDebt', 'bdDebtFill', data.debtScore, 30);
+    setBreakdown('bdSavings', 'bdSavingsFill', data.savingsScore, 20);
+    setBreakdown('bdEmployment', 'bdEmploymentFill', data.employmentScore, 20);
+
+    const insights = [];
+    if(data.cashFlowScore >= 25) insights.push({type:'good', text:'Arus kas Anda berada dalam kondisi yang sehat.'});
+    else if(data.cashFlowScore >= 10) insights.push({type:'warn', text:'Arus kas Anda cukup baik, namun sisa penghasilan setelah pengeluaran dan cicilan masih tergolong terbatas.'});
+    else insights.push({type:'warn', text:'Sisa penghasilan Anda setelah pengeluaran dan cicilan sangat terbatas. Ada baiknya meninjau kembali arus kas bulanan Anda.'});
+
+    if(data.debtScore >= 25) insights.push({type:'good', text:'Beban cicilan Anda masih dalam batas yang wajar.'});
+    else if(data.debtScore >= 10) insights.push({type:'warn', text:'Beban cicilan Anda berada pada level moderat. Menjaga jumlah cicilan akan membantu menjaga fleksibilitas keuangan Anda.'});
+    else insights.push({type:'warn', text:'Cicilan Anda saat ini menyerap porsi penghasilan yang cukup besar, sehingga dapat membatasi fleksibilitas keuangan Anda.'});
+
+    if(data.savingsScore >= 20) insights.push({type:'good', text:'Kebiasaan menabung Anda sudah baik.'});
+    else if(data.savingsScore >= 10) insights.push({type:'info', text:'Kebiasaan menabung Anda mulai berkembang. Meningkatkan jumlah tabungan secara bertahap akan memperkuat kondisi keuangan Anda.'});
+    else insights.push({type:'warn', text:'Tabungan bulanan Anda saat ini masih rendah. Membiasakan diri menyisihkan penghasilan dapat meningkatkan ketahanan keuangan Anda dalam jangka panjang.'});
+
+    insights.push({type:'info', text:'Anda masih memiliki ruang untuk perencanaan keuangan di masa mendatang.'});
+
+    const listEl = document.getElementById('insightList');
+    listEl.innerHTML = insights.map(i => `
+      <div class="insight-item">
+        <div class="dot ${i.type}">${iconFor(i.type)}</div>
+        <p>${i.text}</p>
+      </div>
+    `).join('');
+
+    goTo('assessment');
+  }
+
+  function iconFor(type){
+    if(type === 'good') return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#1C9A6C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#1C9A6C" stroke-width="2"/></svg>`;
+    if(type === 'warn') return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 9v4m0 4h.01" stroke="#C98A1B" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="#C98A1B" stroke-width="2"/></svg>`;
+    return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 16v-4m0-4h.01" stroke="#003D79" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="#003D79" stroke-width="2"/></svg>`;
+  }
+
+  function setBreakdown(labelId, fillId, score, max){
+    document.getElementById(labelId).textContent = `${score} / ${max}`;
+    setTimeout(() => {
+      document.getElementById(fillId).style.width = (score/max*100) + '%';
+    }, 100);
+  }
+
+  function resetAssessment(){
+    document.getElementById('assessmentForm').style.display = 'block';
+    document.getElementById('assessmentResult').style.display = 'none';
+    document.getElementById('gaugeFg').style.strokeDashoffset = '502.4';
+    ['income','expenses','installments','savings'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('employmentStatus').selectedIndex = 0;
+    document.getElementById('yearsEmployed').selectedIndex = 0;
+    goTo('assessment');
+  }
+
+  // ===================== SIMULATION LOGIC =====================
+  function calculateSimulation(){
+    const amount = parseNum('simAmount');
+    const tenure = parseNum('simTenure');
+    const rate = parseDecimalID('simRate');
+
+    if(amount <= 0 || tenure <= 0){
+      alert("Mohon isi jumlah pembiayaan dan jangka waktu dengan benar.");
+      return;
+    }
+
+    // Perhitungan bunga efektif (anuitas / reducing balance)
+    const monthlyRate = (rate/100) / 12;
+    let monthlyInstallment;
+    if(monthlyRate === 0){
+      monthlyInstallment = amount / tenure;
+    } else {
+      monthlyInstallment = amount * monthlyRate / (1 - Math.pow(1 + monthlyRate, -tenure));
+    }
+    const totalPayment = monthlyInstallment * tenure;
+    const totalInterest = totalPayment - amount;
+
+    document.getElementById('simMonthly').textContent = formatRupiah(monthlyInstallment);
+    document.getElementById('simInterest').textContent = formatRupiah(totalInterest);
+    document.getElementById('simTotal').textContent = formatRupiah(totalPayment);
+
+    document.getElementById('simulationForm').style.display = 'none';
+    document.getElementById('simulationResult').style.display = 'block';
+    goTo('simulation');
+  }
+
+  function resetSimulation(){
+    document.getElementById('simulationForm').style.display = 'block';
+    document.getElementById('simulationResult').style.display = 'none';
+    document.getElementById('simAmount').value = '';
+    document.getElementById('simTenure').value = '';
+    document.getElementById('simRate').value = '8,25';
+    goTo('simulation');
+  }
+
+  // ===================== WHATSAPP HANDOFF =====================
+  function talkToAdvisor(source){
+    const message = "Halo Bank Mandiri.\nSaya baru saja menyelesaikan Penilaian Skor Kesehatan Finansial dan ingin berkonsultasi mengenai kondisi keuangan saya.\nMohon bantuannya.\nTerima kasih.";
+    const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+  }
+</script>
+
+</body>
+</html>
